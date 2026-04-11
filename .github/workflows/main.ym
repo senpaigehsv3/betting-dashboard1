@@ -18,7 +18,7 @@ jobs:
           node-version: 18
 
       - name: Install dependencies
-        run: npm install
+  run: cd myapp && npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Build web app
         run: npm run build
