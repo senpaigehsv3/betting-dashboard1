@@ -1,26 +1,26 @@
+import { smartBetBot } from "./bot/smartBot";
 
-export function smartBetBot(match) {
-  const { home, away, odds } = match;
+const match = {
+  home: "Arsenal",
+  away: "Chelsea",
+  odds: {
+    home: 2.1,
+    draw: 3.2,
+    away: 2.8
+  }
+};
 
-  const homeScore = 1 / odds.home;
-  const drawScore = 1 / odds.draw;
-  const awayScore = 1 / odds.away;
+export default function App() {
+  const result = smartBetBot(match);
 
-  const total = homeScore + drawScore + awayScore;
+  return (
+    <div style={{ padding: 20 }}>
+      <h1>🤖 Smart Bet Bot</h1>
 
-  const probabilities = {
-    home: homeScore / total,
-    draw: drawScore / total,
-    away: awayScore / total,
-  };
+      <h2>{result.match}</h2>
 
-  const bestPick = Object.keys(probabilities).reduce((a, b) =>
-    probabilities[a] > probabilities[b] ? a : b
+      <p>Prediction: <b>{result.prediction}</b></p>
+      <p>Confidence: {result.confidence}%</p>
+    </div>
   );
-
-  return {
-    match: `${home} vs ${away}`,
-    prediction: bestPick,
-    confidence: Math.round(probabilities[bestPick] * 100),
-  };
 }
