@@ -12,40 +12,47 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      # ---------------- NODE (FIXED FOR VITE + CAPACITOR)
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
+      # ---------------- INSTALL DEPENDENCIES
       - name: Install dependencies
         run: |
           cd myapp
           npm install --legacy-peer-deps
 
+      # ---------------- BUILD WEB APP (VITE)
       - name: Build web app
         run: |
           cd myapp
           npm run build
 
+      # ---------------- SYNC CAPACITOR
       - name: Sync Capacitor
         run: |
           cd myapp
           npx cap sync android
 
-      - name: Setup Java 17
+      # ---------------- JAVA (FIX FOR GRADLE 8.14 + CAPACITOR)
+      - name: Setup Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
+      # ---------------- BUILD APK
       - name: Build APK
         run: |
           cd myapp/android
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      # ---------------- UPLOAD APK
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: app-apk
+          name: app-debug-apk
           path: myapp/android/app/build/outputs/apk/debug/app-debug.apk
